@@ -492,7 +492,20 @@
 
   /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width: 600px) {
-    .masthead__nav { gap: .85rem; font-size: .85rem; white-space: nowrap; }
+    .masthead__inner {
+      height: auto;
+      flex-wrap: wrap;
+      padding-top: .7rem;
+      padding-bottom: .7rem;
+      gap: .55rem 1rem;
+    }
+    .masthead__nav {
+      width: 100%;
+      gap: 1.15rem;
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+    .masthead__nav .masthead__yt { margin-left: auto; }
     .colophon__inner { flex-direction: column; align-items: flex-start; }
     .colophon__legal { white-space: normal; }
   }
@@ -500,7 +513,6 @@
   @media (max-width: 380px) {
     .masthead__brand { gap: .5rem; }
     .masthead__name { font-size: 1.15rem; }
-    .masthead__nav { gap: .65rem; }
   }
 
   /* ── Titles band ─────────────────────────────────────────── */
