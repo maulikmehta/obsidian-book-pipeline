@@ -34,6 +34,9 @@
 <!-- Inline colophon favicon — the house mark -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='163.81 159.67 607.19 703.21'><path fill='%23111' d='M745.91,159.67H219.81a56.16,56.16,0,0,0-56,56V806.88a56.16,56.16,0,0,0,56,56H771V159.67ZM709,789.15H265.14C510.75,789.15,709,586.93,709,341.32Z'/></svg>">
 
+<script>
+(function(){try{var t=localStorage.getItem('ak-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
   /* The two fonts, self-hosted (SIL OFL 1.1, licences in /fonts). Latin subset. */
   @font-face {
@@ -91,7 +94,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --black:   #f0ece4;
       --white:   #13120d;
       --stone:   #9c968a;
@@ -99,7 +102,23 @@
       --rule-lt: rgba(240,236,228,.10);
       --paper:   #13120d;
       --code-bg: #1c1a14;
+      color-scheme: dark;
     }
+  }
+
+  :root[data-theme="dark"] {
+    --black:   #f0ece4;
+    --white:   #13120d;
+    --stone:   #9c968a;
+    --rule:    rgba(240,236,228,.25);
+    --rule-lt: rgba(240,236,228,.10);
+    --paper:   #13120d;
+    --code-bg: #1c1a14;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
   }
 
   /* ── Reset ──────────────────────────────────────────────── */
@@ -183,9 +202,14 @@
     font-size: .95rem;
   }
 
-  .masthead__nav a {
+  .masthead__nav a,
+  .masthead__nav button {
     color: var(--stone);
     text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
     /* Icon-only: flex removes the inline-image baseline gap, and the padding
        keeps the tap target near 44px without enlarging the mark. */
     display: flex;
@@ -194,11 +218,21 @@
     margin: -.35rem;
     border-radius: 4px;
   }
-  .masthead__nav a:focus-visible {
+  .masthead__nav a:focus-visible,
+  .masthead__nav button:focus-visible {
     outline: 2px solid var(--black);
     outline-offset: 2px;
   }
-  .masthead__nav a:hover { color: var(--black); }
+  .masthead__nav a:hover,
+  .masthead__nav button:hover { color: var(--black); }
+
+  .masthead__theme .theme-icon--sun { display: none; }
+  :root[data-theme="dark"] .masthead__theme .theme-icon--sun { display: block; }
+  :root[data-theme="dark"] .masthead__theme .theme-icon--moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .masthead__theme .theme-icon--sun { display: block; }
+    :root:not([data-theme="light"]) .masthead__theme .theme-icon--moon { display: none; }
+  }
 
   /* ── Hero ────────────────────────────────────────────────── */
   .privacy p { color: var(--stone); margin-bottom: 1rem; max-width: 42rem; }
@@ -430,9 +464,7 @@
 
   /* ── Responsive ──────────────────────────────────────────── */
   @media (max-width: 600px) {
-    .masthead__nav { gap: 1rem; font-size: .85rem; white-space: nowrap; }
-    .masthead__nav .masthead__gh,
-    .masthead__nav .masthead__yt { display: none; }
+    .masthead__nav { gap: .85rem; font-size: .85rem; white-space: nowrap; }
     .colophon__inner { flex-direction: column; align-items: flex-start; }
     .colophon__legal { white-space: normal; }
   }
@@ -440,6 +472,7 @@
   @media (max-width: 380px) {
     .masthead__brand { gap: .5rem; }
     .masthead__name { font-size: 1.15rem; }
+    .masthead__nav { gap: .65rem; }
   }
 
   /* ── Titles band ─────────────────────────────────────────── */
@@ -571,6 +604,20 @@
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
         </svg>
       </a>
+      <button type="button" class="masthead__theme" id="theme-toggle"
+              aria-label="Switch to dark mode" title="Toggle light/dark mode">
+        <svg class="theme-icon--moon" viewBox="0 0 24 24" width="19" height="19" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-icon--sun" viewBox="0 0 24 24" width="19" height="19" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
     </nav>
 
   </div>
@@ -678,5 +725,30 @@
 
   </div>
 </footer>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() {
+    var attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    return mq.matches ? 'dark' : 'light';
+  }
+  function syncLabel() {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+    btn.setAttribute('title', 'Switch to ' + next + ' mode');
+  }
+  syncLabel();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ak-theme', next); } catch (e) {}
+    syncLabel();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', syncLabel);
+})();
+</script>
 </body>
 </html>
