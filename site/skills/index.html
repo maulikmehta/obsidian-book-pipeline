@@ -3,31 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AuthorKit Preflight: Fix KDP & IngramSpark PDF Errors</title>
-<meta name="description" content="AuthorKit Preflight checks book interior and cover PDFs for KDP and IngramSpark errors before upload: unembedded fonts, spine width, and margins. $9 on Agensi.">
+<title>AuthorKit Skills: Free KDP &amp; IngramSpark Agent Tools</title>
+<meta name="description" content="Free AI agent skills from AuthorKit on Agensi: AuthorKit Preflight (KDP &amp; IngramSpark PDF checks) and AuthorKit KDP &amp; India Publishing Toolkit (8 offline tools).">
 <link rel="canonical" href="https://authorkit.pro/skills/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AuthorKit">
-<meta property="og:title" content="AuthorKit Preflight: Fix KDP & IngramSpark PDF Errors">
-<meta property="og:description" content="AuthorKit Preflight checks book interior and cover PDFs for KDP and IngramSpark errors before upload: unembedded fonts, spine width, and margins. $9 on Agensi.">
+<meta property="og:title" content="AuthorKit Skills: Free KDP &amp; IngramSpark Agent Tools">
+<meta property="og:description" content="Free AI agent skills from AuthorKit on Agensi: AuthorKit Preflight (KDP &amp; IngramSpark PDF checks) and AuthorKit KDP &amp; India Publishing Toolkit (8 offline tools).">
 <meta property="og:url" content="https://authorkit.pro/skills/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "AuthorKit Preflight",
-  "description": "An agent skill that checks a finished book interior and cover PDF against Amazon KDP and IngramSpark paperback rules and reports pass, warn, fail or unknown for each check, with a fix.",
-  "url": "https://authorkit.pro/skills/",
-  "applicationCategory": "BusinessApplication",
-  "publisher": { "@type": "Organization", "name": "AuthorKit", "url": "https://authorkit.pro/" },
-  "offers": {
-    "@type": "Offer",
-    "price": "9",
-    "priceCurrency": "USD",
-    "url": "https://www.agensi.io/skills/authorkit-preflight"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AuthorKit Preflight",
+    "description": "An agent skill that checks a finished book interior and cover PDF against Amazon KDP and IngramSpark paperback rules and reports pass, warn, fail or unknown for each check, with a fix.",
+    "url": "https://authorkit.pro/skills/",
+    "applicationCategory": "BusinessApplication",
+    "publisher": { "@type": "Organization", "name": "AuthorKit", "url": "https://authorkit.pro/" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://www.agensi.io/skills/authorkit-preflight"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AuthorKit KDP & India Publishing Toolkit",
+    "description": "Free 8-tool offline toolkit for Amazon KDP self-publishing authors (with India ISBN and royalty math): cover/spine/margins, US & India royalties, KDP HTML descriptions, ISBN-13 copyright pages, 12-item checklist, genre word counts, RRRNA ISBN checklist, and OFL-1.1 font pairings.",
+    "url": "https://authorkit.pro/skills/#kdp-toolkit",
+    "applicationCategory": "BusinessApplication",
+    "publisher": { "@type": "Organization", "name": "AuthorKit", "url": "https://authorkit.pro/" },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://agensi.io/skills/authorkit-kdp-india-publishing-toolkit"
+    }
   }
-}
+]
 </script>
 
 
@@ -642,8 +659,8 @@
     <h1 class="hero__headline">KDP rejected my PDF.<br><em>Find the problem before you upload again.</em></h1>
     <p class="hero__lede">You export a finished interior or cover PDF and upload it to Amazon KDP or IngramSpark. An automated check rejects the file with an ambiguous error message.</p>
     <p class="hero__lede">AuthorKit Preflight inspects your PDF locally before submission. It reports pass, warning or failure for geometry, spine width, font embedding and margins, paired with the exact technical fix.</p>
-    <a class="pf__cta" href="https://www.agensi.io/skills/authorkit-preflight" rel="noopener">Get it on Agensi, $9</a>
-    <p class="pf__note">One-time purchase. Agensi handles payment and the money-back guarantee.</p>
+    <a class="pf__cta" href="https://www.agensi.io/skills/authorkit-preflight" rel="noopener">Get Preflight free on Agensi</a>
+    <p class="pf__note">Free on Agensi. Looking for calculators and metadata prep? See <a href="#kdp-toolkit">AuthorKit KDP &amp; India Publishing Toolkit</a> (free, 8 offline tools).</p>
   </section>
 
   <section>
@@ -702,6 +719,19 @@
     <p>Preflight runs as a skill in your AI agent conversation. You supply the local path to your exported PDF, the printer name, trim dimensions and paper stock. The script inspects the file on your machine and outputs the table above. It makes no remote network calls. Your manuscript never leaves your hard drive.</p>
   </section>
 
+  <section id="kdp-toolkit">
+    <h2>AuthorKit KDP &amp; India Publishing Toolkit (Free on Agensi)</h2>
+    <p>Need KDP cover dimensions, royalty math, or metadata prep before you export a PDF? The <strong>AuthorKit KDP &amp; India Publishing Toolkit</strong> packages eight offline tools from <a href="https://resources.authorkit.pro/">AuthorKit Resources</a> into a single Python 3.9+ standard-library skill with zero external dependencies and zero network calls.</p>
+    <p><strong>Cover, spine &amp; margins.</strong> Calculates full cover spread dimensions, spine width, bleed, gutter, and outside margins in inches and millimeters.</p>
+    <p><strong>US &amp; India royalty math.</strong> Computes KDP US paperback print cost, 50%/60% royalty, Expanded Distribution, and 15% US&ndash;India treaty withholding (IRS India Treaty Art. 12) with optional INR conversion.</p>
+    <p><strong>Descriptions, copyright &amp; checklists.</strong> Formats Markdown blurbs into KDP-safe HTML (4,000-char limit), generates copyright pages with ISBN-13 checksum validation, and checks the 12-item KDP paperback list, 18 named-source genre word counts, India's free RRRNA ISBN steps, and 13 SIL OFL-1.1 interior font pairings.</p>
+    <p><a class="pf__cta" href="https://agensi.io/skills/authorkit-kdp-india-publishing-toolkit" rel="noopener">Get KDP Toolkit free on Agensi</a></p>
+    <figure>
+      <img src="/skills/toolkit-overview.webp" width="1180" height="800" alt="Overview of the 8 offline tools in the AuthorKit KDP & India Publishing Toolkit.">
+      <figcaption>All eight deterministic commands in the AuthorKit KDP &amp; India Publishing Toolkit.</figcaption>
+    </figure>
+  </section>
+
   <section>
     <h2>Free companion tools</h2>
     <p>AuthorKit provides free standalone web tools for self-publishing authors on <a href="https://resources.authorkit.pro/">AuthorKit Resources</a>.</p>
@@ -714,7 +744,7 @@
 
   <section class="services" style="margin-top: 2rem;">
     <h2 style="margin-top: 0;">If you write in Obsidian</h2>
-    <p>The <a href="/">AuthorKit pipeline</a> builds the print-ready PDF from your vault and stays free and open source under the MIT licence. Preflight is a separate skill that checks the file the pipeline or any other tool produces. It is sold through Agensi under a personal purchase licence.</p>
+    <p>The <a href="/">AuthorKit pipeline</a> builds the print-ready PDF from your vault and stays free and open source under the MIT licence. AuthorKit Preflight and the AuthorKit KDP &amp; India Publishing Toolkit are separate companion skills, both free on Agensi.</p>
   </section>
 </div>
 </main>
